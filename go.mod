@@ -3,8 +3,8 @@ module caution-emacs
 go 1.26.0
 
 require (
-	github.com/nullentropy/caution v0.34.3
-	github.com/nullentropy/caution-term v0.2.2
+	github.com/nullentropy/caution v0.39.2
+	github.com/nullentropy/caution-term v0.2.4
 	golang.org/x/image v0.48.0
 )
 
