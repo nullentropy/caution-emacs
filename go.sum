@@ -44,8 +44,8 @@ github.com/muesli/cancelreader v0.2.2 h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELU
 github.com/muesli/cancelreader v0.2.2/go.mod h1:3XuTXfFS2VjM+HTLZY9Ak0l6eUKfijIfMUZ4EgX0QYo=
 github.com/nullentropy/caution v0.39.3 h1:WvAVq47ZwSF9I0wPFoHn/VKjymhUBspbF0Dnkcsj4Zc=
 github.com/nullentropy/caution v0.39.3/go.mod h1:mmAAeTTLPD5EGu5ERAOJC0c7n7xw/fLRNr6fM9XWbHQ=
-github.com/nullentropy/caution-term v0.2.4 h1:+SU/akFNQDyn4iFN2Cv+HkG0bZV0uGMVgu89P/1uJMs=
-github.com/nullentropy/caution-term v0.2.4/go.mod h1:nZtlEr7Web755wmrBI/yVWQSjLiaaNTEqRHppJ+Ri7Y=
+github.com/nullentropy/caution-term v0.2.5 h1:VT48wBSBOFvFXPGe1fcEKTeVSCuHXBwZl4RrvX6v0pM=
+github.com/nullentropy/caution-term v0.2.5/go.mod h1:nZtlEr7Web755wmrBI/yVWQSjLiaaNTEqRHppJ+Ri7Y=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
 github.com/rivo/uniseg v0.4.7/go.mod h1:FN3SvrM+Zdj16jyLfmOkMNblXMcoc8DfTHruCPUcx88=
 github.com/rs/zerolog v1.35.1 h1:m7xQeoiLIiV0BCEY4Hs+j2NG4Gp2o2KPKmhnnLiazKI=
