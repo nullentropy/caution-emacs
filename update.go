@@ -24,9 +24,9 @@ import (
 var version = "dev"
 
 const (
-	appName     = "Caution Emacs"
-	updateRepo  = "nullentropy/caution-emacs"
-	updateAsset = "CautionEmacs-macos-universal.zip"
+	appName     = "cemacs"
+	updateRepo  = "nullentropy/cemacs"
+	updateAsset = "cemacs-macos-universal.zip"
 )
 
 type updater struct {
@@ -82,7 +82,7 @@ func (u updater) get(ctx context.Context, url string) (*http.Response, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "caution-emacs-updater")
+	req.Header.Set("User-Agent", "cemacs-updater")
 	resp, err := u.client.Do(req)
 	if err != nil {
 		return nil, err

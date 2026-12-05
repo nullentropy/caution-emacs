@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 
 	caution "github.com/nullentropy/caution"
-	"github.com/nullentropy/caution-term/term"
+	"github.com/nullentropy/cterm/term"
 	"github.com/nullentropy/caution/native"
 )
 

@@ -45,21 +45,21 @@ for arch in arm64 amd64; do
 		MACOSX_DEPLOYMENT_TARGET=$min_macos \
 		CGO_CFLAGS="-O2 -g -mmacosx-version-min=$min_macos" \
 		CGO_LDFLAGS="-mmacosx-version-min=$min_macos" \
-		go build -trimpath -ldflags "-X main.version=$version" -o "$work/caution-emacs-$arch" .
+		go build -trimpath -ldflags "-X main.version=$version" -o "$work/cemacs-$arch" .
 done
-lipo -create -output "$work/caution-emacs" "$work/caution-emacs-arm64" "$work/caution-emacs-amd64"
+lipo -create -output "$work/cemacs" "$work/cemacs-arm64" "$work/cemacs-amd64"
 
-go run github.com/nullentropy/caution/cmd/appbundle -bin "$work/caution-emacs" -name "Caution Emacs" \
-	-id dev.caution.emacs -icon icon.png -o "$work/stage"
-app="$work/stage/Caution Emacs.app"
+go run github.com/nullentropy/caution/cmd/appbundle -bin "$work/cemacs" -name "cemacs" \
+	-id dev.caution.cemacs -icon icon.png -o "$work/stage"
+app="$work/stage/cemacs.app"
 plutil -replace CFBundleShortVersionString -string "$version" "$app/Contents/Info.plist"
 plutil -replace CFBundleVersion -string "$bundle_version" "$app/Contents/Info.plist"
 plutil -replace LSMinimumSystemVersion -string "$min_macos" "$app/Contents/Info.plist"
 codesign --force -s - "$app"
 codesign --verify --strict "$app"
 
-zip="$out/CautionEmacs-$version-macos-universal.zip"
-latest="$out/CautionEmacs-macos-universal.zip"
+zip="$out/cemacs-$version-macos-universal.zip"
+latest="$out/cemacs-macos-universal.zip"
 rm -f "$zip" "$latest"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
 cp "$zip" "$latest"

@@ -7,8 +7,8 @@ if [ "$(uname -s)" != Darwin ]; then
 fi
 bin=$(mktemp -d)
 trap 'rm -rf "$bin"' EXIT
-go build -o "$bin/caution-emacs" .
-go run github.com/nullentropy/caution/cmd/appbundle -bin "$bin/caution-emacs" -name "Caution Emacs" \
-	-id dev.caution.emacs -icon icon.png -o dist/
-codesign --force -s - "dist/Caution Emacs.app"
-echo "dist/Caution Emacs.app"
+go build -o "$bin/cemacs" .
+go run github.com/nullentropy/caution/cmd/appbundle -bin "$bin/cemacs" -name "cemacs" \
+	-id dev.caution.cemacs -icon icon.png -o dist/
+codesign --force -s - "dist/cemacs.app"
+echo "dist/cemacs.app"

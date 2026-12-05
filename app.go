@@ -7,7 +7,7 @@ import (
 	"time"
 
 	caution "github.com/nullentropy/caution"
-	"github.com/nullentropy/caution-term/term"
+	"github.com/nullentropy/cterm/term"
 )
 
 type app struct {

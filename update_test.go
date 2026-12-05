@@ -38,7 +38,7 @@ func appZip(t *testing.T, marker string) []byte {
 	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
-	w, err := zw.Create(appName + ".app/Contents/MacOS/caution-emacs")
+	w, err := zw.Create(appName + ".app/Contents/MacOS/cemacs")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,7 +78,7 @@ func newFake(t *testing.T, tag, marker string) *fakeRelease {
 	z := appZip(t, marker)
 	sum := sha256.Sum256(z)
 	return &fakeRelease{tag: tag, zip: z,
-		sums: hex.EncodeToString(sum[:]) + "  " + updateAsset + "\nabc  CautionEmacs-x.zip\n"}
+		sums: hex.EncodeToString(sum[:]) + "  " + updateAsset + "\nabc  cemacs-x.zip\n"}
 }
 
 func testUpdater(t *testing.T, ver string, srv *httptest.Server) updater {
@@ -101,7 +101,7 @@ func TestCheckAndStageStagesNewerRelease(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := os.ReadFile(filepath.Join(s.Payload, "Contents/MacOS/caution-emacs"))
+	b, err := os.ReadFile(filepath.Join(s.Payload, "Contents/MacOS/cemacs"))
 	if err != nil || string(b) != "new" {
 		t.Fatalf("staged binary = %q, %v", b, err)
 	}
@@ -151,7 +151,7 @@ func TestInstallStagedSwapsApp(t *testing.T) {
 		t.Fatal(err)
 	}
 	root := filepath.Join(t.TempDir(), appName+".app")
-	bin := filepath.Join(root, "Contents/MacOS/caution-emacs")
+	bin := filepath.Join(root, "Contents/MacOS/cemacs")
 	os.MkdirAll(filepath.Dir(bin), 0o755)
 	os.WriteFile(bin, []byte("old"), 0o755)
 
